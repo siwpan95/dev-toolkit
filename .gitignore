@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 下载产物（运行本工具生成的图片目录）
+downloaded_images/
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+
+# 用户偏好（主题选择等，自动生成）
+.crawlerrc
+
+# 测试 / 覆盖率产物（避免 stale 失败记录被误提交）
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/

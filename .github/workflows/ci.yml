@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 锁文件解析为最新依赖，其中 pytest/pillow/requests/urllib3/soupsieve/
+        # coverage/iniconfig 等均要求 requires-python>=3.10，故最低测试版本为 3.10。
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system deps (Tk for GUI smoke test)
+        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
+
+      - name: Install project + dev dependencies (hash-locked)
+        run: |
+          python -m pip install --upgrade pip
+          # D6 哈希锁定：requirements.lock 由 pyproject.toml 派生（含运行+开发依赖），
+          # 每个包均钉死 sha256，--require-hashes 强制校验，防止供应链投毒。
+          python -m pip install -r requirements.lock --require-hashes
+          # 依赖安全扫描：建立并维护 SCA 基线，后续应随升级复跑。
+          # pip-audit 为安全工具，不纳入项目锁文件，单独安装、不强制哈希。
+          python -m pip install pip-audit
+          pip-audit || true
+
+      - name: Run tests with coverage (virtual display for Tk)
+        run: |
+          xvfb-run --auto-servernum python -m pytest \
+            --cov=. --cov-report=term-missing \
+            --cov-fail-under=45
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: .coverage
