@@ -1,4 +1,6 @@
-# 简易图片爬虫（Image Crawler）
+﻿# 简易图片爬虫（Image Crawler）
+
+> **谱系（2026-08-27）**：本工具的提取语义已并入 image-scraper 源族（photo.json，A 模式纯配置源）；本桌面版维持独立发行与维护。
 
 > 版本 **14.1.0** · 纯 Tkinter 桌面应用 · 最低运行 Python **3.10**
 >
