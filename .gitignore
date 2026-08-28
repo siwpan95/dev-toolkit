@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -21,3 +21,10 @@ downloaded_images/
 .coverage
 .coverage.*
 htmlcov/
+# 产物治理（2026-08-28）
+__pycache__/
+*.pyc
+build/
+dist/
+installer/
+*.spec
