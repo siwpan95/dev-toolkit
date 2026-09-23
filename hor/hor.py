@@ -13,6 +13,7 @@ import random
 import struct
 import math
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable, Dict, Any, Optional
 
 # ------------------------- 参数封装 -------------------------
@@ -486,7 +487,9 @@ def main():
                         help="图像宽度 (默认 512)")
     parser.add_argument("-H", "--height", type=int, default=512,
                         help="图像高度 (默认 512)")
-    parser.add_argument("-o", "--output", type=str, default=r"D:\allin\not\OK\hor\art.bmp")
+    parser.add_argument("-o", "--output", type=str,
+                        default=str(Path(__file__).resolve().parent / "art.bmp"),
+                        help="输出文件路径 (默认 <本脚本同级>/art.bmp)")
     parser.add_argument("-s", "--seed", type=int, default=None)
     parser.add_argument("--steps", type=int, default=2000,
                         help="曲线步数，越高越精细 (默认 2000)")
