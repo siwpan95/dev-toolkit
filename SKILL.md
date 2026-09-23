@@ -1,6 +1,6 @@
 ---
 name: photo-crawler
-description: Maintain the photo image crawler (G:/media/photo, v14.1.0). Tkinter desktop image downloader with rich docs.
+description: Maintain the photo image crawler (本 SKILL.md 所在仓库根, v14.1.0). Tkinter desktop image downloader with rich docs.
 agent_created: true
 ---
 
