@@ -28,3 +28,6 @@ build/
 dist/
 installer/
 *.spec
+
+# 卫生债务批次 2026-11-01
+tmp/
