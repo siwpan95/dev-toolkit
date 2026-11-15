@@ -3,3 +3,6 @@ beautifulsoup4
 Pillow
 pytest
 requests
+
+# allin-repocheck-r6-fix (2026-11-15)
+urllib3
